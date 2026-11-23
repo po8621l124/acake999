@@ -406,7 +406,7 @@
         var classic = D.products.filter(function (p) { return p.id === 'classic'; })[0];
 
         /* ---------- 步驟 1：品項 ---------- */
-        var itemsEl = $('.aco_items'), emptyEl = $('.aco_items_empty'), flvBox = $('.aco_flvbox'), flv = $('.aco_flv');
+        var itemsMem = {}, itemsEl = $('.aco_items'), emptyEl = $('.aco_items_empty'), flvBox = $('.aco_flvbox'), flv = $('.aco_flv');
         var groups = {};
         D.flavors.forEach(function (f) { (groups[f.group] = groups[f.group] || []).push(f.name); });
         $('.aco_flvbox summary small').textContent = '共 ' + D.flavors.length + ' 種，點一下加一顆';
@@ -616,7 +616,7 @@
 
         /* 清單變動：更新品項列表、口味數量 */
         bag.on(function (items) {
-            itemsEl.innerHTML = window.acBagHtml(items);
+            itemsEl.innerHTML = window.acBagHtml(items, itemsMem);
             emptyEl.hidden = items.length > 0;
             $('.aco_clear_row').hidden = !items.length;
             if (items.length) $('[data-err="items"]').hidden = true;

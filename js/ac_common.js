@@ -243,7 +243,12 @@
     }
     window.acQtyHtml = qtyHtml;
     /* 清單依商品分組：同一個商品的不同口味／規格放在同一塊，每列各自調數量 */
-    window.acBagHtml = function (items) {
+    /* mem：呼叫端自己留的 {}，用來比對上一次的數量 → 新加的列 is-new、數量變的列 is-chg（第一次畫不加） */
+    window.acBagHtml = function (items, mem) {
+        var old = mem && mem.q, q = {};
+        items.forEach(function (it) { q[it.key] = it.qty; });
+        if (mem) mem.q = q;
+        function cls(it) { return !old ? '' : !(it.key in old) ? ' class="is-new"' : old[it.key] !== it.qty ? ' class="is-chg"' : ''; }
         var grp = [], at = {};
         items.forEach(function (it) {
             if (!(it.id in at)) {
@@ -256,18 +261,20 @@
         grp.forEach(function (g) { g.rows.sort(byRank); });
         return grp.map(function (g) {
             var n = g.rows.reduce(function (a, b) { return a + b.qty; }, 0);
-            return '<li class="ac_bgrp"><img src="' + esc(g.img) + '" alt="" width="56" height="56" loading="lazy"><div>' +
+            var gNew = old && g.rows.every(function (it) { return !(it.key in old); });
+            return '<li class="ac_bgrp' + (gNew ? ' is-new' : '') + '"><img src="' + esc(g.img) + '" alt="" width="56" height="56" loading="lazy"><div>' +
                 '<b>' + esc(g.name) + (g.rows.length > 1 ? '<em>共 ' + n + '</em>' : '') + '</b><ul class="ac_bgrp_rows">' +
                 g.rows.map(function (it) {
-                    return '<li data-key="' + esc(it.key) + '"><small>' + (it.opt ? '<span>' + esc(it.opt) + '</span>' : '') + (window.acPriceText(it) ? '<i>' + esc(window.acPriceText(it)) + '</i>' : '') + '</small>' + qtyHtml(it.qty, 'sm') + '<button class="ac_bag_del" type="button" aria-label="移除 ' + esc(it.name + (it.opt ? ' ' + it.opt : '')) + '">移除</button></li>';
+                    return '<li' + (gNew ? '' : cls(it)) + ' data-key="' + esc(it.key) + '"><small>' + (it.opt ? '<span>' + esc(it.opt) + '</span>' : '') + (window.acPriceText(it) ? '<i>' + esc(window.acPriceText(it)) + '</i>' : '') + '</small>' + qtyHtml(it.qty, 'sm') + '<button class="ac_bag_del" type="button" aria-label="移除 ' + esc(it.name + (it.opt ? ' ' + it.opt : '')) + '">移除</button></li>';
                 }).join('') + '</ul></div></li>';
         }).join('');
     };
+    var bagMem = {};
     if (bagDw) {
         wireDrawer(bagDw);
         var list = bagDw.querySelector('.ac_bag_list'), empty = bagDw.querySelector('.ac_bag_empty'), go = bagDw.querySelector('.ac_bag_go');
         window.acBag.on(function (items) {
-            list.innerHTML = window.acBagHtml(items);
+            list.innerHTML = window.acBagHtml(items, bagMem);
             empty.hidden = items.length > 0;
             go.hidden = items.length === 0;
             var n = window.acBag.count();

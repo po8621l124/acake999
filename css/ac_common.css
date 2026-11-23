@@ -707,3 +707,32 @@ body:has(.ac_dw[open]){overflow: hidden;}
 @media (max-width: 380px) {
     .ac_dock span{letter-spacing: .02em;}
 }
+
+/* ===== 小動畫：裝飾司康、頁首、清單、按壓回饋（減少動態效果的裝置全部不播） ===== */
+@keyframes ac_deco_in{from{opacity: 0;transform: translateY(-40px) rotate(calc(var(--r) - 50deg)) scale(.6);}}
+@keyframes ac_deco_pop{from{opacity: 0;transform: rotate(calc(var(--r) - 80deg)) scale(0);}}
+@keyframes ac_deco_float{0%, 100%{transform: rotate(var(--r));}50%{transform: translateY(-7px) rotate(calc(var(--r) + 5deg));}}
+@keyframes ac_rise{from{opacity: 0;transform: translateY(36px);}}
+@keyframes ac_row_in{from{opacity: 0;transform: translateY(-8px);}}
+@keyframes ac_num{40%{transform: scale(1.4);color: var(--color-Main);}}
+@media (prefers-reduced-motion: no-preference) {
+    /* 頁首：拱門照片升上來，司康掉進來後慢慢飄 */
+    .ac_banner_bg{animation: ac_rise .9s var(--ease) .1s both;}
+    .ac_banner_bg::after{--r: -12deg;animation: ac_deco_in 1s var(--ease) .6s both, ac_deco_float 5s ease-in-out 1.6s infinite;}
+    /* 標題旁：標題進畫面時彈出來 */
+    .ac_title.deco h2::after{--r: 14deg;opacity: 0;}
+    .ac_title.deco.in-view h2::after{opacity: 1;animation: ac_deco_pop .8s var(--ease) .35s both, ac_deco_float 4.5s ease-in-out 1.15s infinite;}
+    .ac_empty_deco{--r: -8deg;animation: ac_deco_float 3.6s ease-in-out infinite;}
+    /* 清單：新加的品項滑進來、數量變動時數字跳一下 */
+    .ac_bgrp.is-new, .ac_bgrp_rows li.is-new{animation: ac_row_in .45s var(--ease) both;}
+    .ac_bgrp_rows li.is-chg output{animation: ac_num .4s var(--ease);}
+    /* 問答展開 */
+    .hs_box details[open] > summary ~ *{animation: ac_row_in .4s var(--ease);}
+    /* 按壓回饋 */
+    .ac_dock :is(a, button){transition: background-color .3s, color .3s, transform .2s var(--ease);}
+    .ac_dock :is(a, button):active{transform: scale(.9);}
+    .ac_btn:active{transform: scale(.96);}
+    .ac_add:active{transform: rotate(90deg) scale(.86);}
+    .ac_qty button{transition: background-color .3s, transform .2s var(--ease);}
+    .ac_qty button:active:not(:disabled){transform: scale(.86);}
+}
