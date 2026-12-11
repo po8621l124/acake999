@@ -46,13 +46,20 @@
 .aca_c02{position: relative;margin-top: 56px;display: flex;flex-direction: column;gap: 60px;}
 .aca_c02::before{content: '';position: absolute;left: 50%;top: 0;bottom: 0;border-left: 3px dashed rgba(194,80,46,.35);}
 .aca_c02 > li{position: relative;display: grid;grid-template-columns: 1fr 1fr;gap: 0 100px;align-items: center;}
-.aca_c02 > li::before{content: '';position: absolute;left: 50%;top: 50%;width: 22px;height: 22px;margin: -11px 0 0 -10px;border-radius: 50%;background: var(--color-Main);box-shadow: 0 0 0 6px var(--color-bg2), 0 0 0 9px rgba(194,80,46,.25);}
+.aca_c02::after{content: '';position: absolute;left: 50%;top: 0;bottom: 0;border-left: 3px solid var(--color-Main);transform-origin: top;transform: scaleY(var(--p, 0));}
+.aca_c02 > li::before{content: '';position: absolute;left: 50%;top: 50%;z-index: 1;width: 22px;height: 22px;margin: -11px 0 0 -10px;border-radius: 50%;background: var(--color-bg2);border: 3px solid rgba(194,80,46,.45) !important;box-sizing: border-box;box-shadow: 0 0 0 6px var(--color-bg2);transition: background-color .3s, border-color .3s;}
+.aca_c02 > li.is-on::before{background: var(--color-Main);border-color: var(--color-Main) !important;animation: aca_dot .7s var(--ease);}
+@keyframes aca_dot{0%{transform: scale(1);box-shadow: 0 0 0 6px var(--color-bg2), 0 0 0 6px rgba(194,80,46,.5);}45%{transform: scale(1.45);}100%{transform: scale(1);box-shadow: 0 0 0 6px var(--color-bg2), 0 0 0 22px rgba(194,80,46,0);}}
 .aca_c02 > li:nth-child(even){direction: rtl;}
 .aca_c02 > li:nth-child(even) > *{direction: ltr;}
-.aca_c02 figure{border-radius: 28px;overflow: hidden;border: 8px solid #fff !important;}
-.aca_c02 figure img{width: 100%;height: auto;aspect-ratio: 4 / 3;object-fit: cover;}
+.aca_c02 figure{border-radius: 28px;overflow: hidden;border: 8px solid #fff !important;transition: transform .5s var(--ease), box-shadow .5s;}
+.aca_c02 figure img{width: 100%;height: auto;aspect-ratio: 4 / 3;object-fit: cover;transform: translateY(var(--y, 0)) scale(1.12);transition: scale .6s var(--ease);}
+.aca_c02 > li:hover figure{transform: rotate(-1.5deg) translateY(-6px);box-shadow: 0 22px 40px -22px rgba(90,50,30,.45);}
+.aca_c02 > li:nth-child(even):hover figure{transform: rotate(1.5deg) translateY(-6px);}
+.aca_c02 > li:hover figure img{scale: 1.06;}
 .aca_c02_txt{display: flex;flex-direction: column;align-items: flex-start;gap: 6px;}
-.hs_box .aca_c02_txt b{display: inline-block;padding: 2px 18px;border-radius: 40px;background: var(--color-Main);font-family: var(--Fraufont);font-weight: 700;font-size: var(--f24);line-height: 1.6;letter-spacing: .02em;color: #fff;}
+.hs_box .aca_c02_txt b{display: inline-block;padding: 2px 18px;border-radius: 40px;background: rgba(194,80,46,.55);transform: scale(.88);transform-origin: left center;transition: transform .5s var(--ease), background-color .3s;font-family: var(--Fraufont);font-weight: 700;font-size: var(--f24);line-height: 1.6;letter-spacing: .02em;color: #fff;}
+.hs_box .aca_c02 > li.is-on .aca_c02_txt b{transform: none;background: var(--color-Main);}
 .hs_box .aca_c02_txt h3{font-family: var(--Kaifont);font-weight: 700;font-size: var(--f26);letter-spacing: .1em;line-height: 1.6;margin-top: 8px;}
 .hs_box .aca_c02_txt p{color: var(--colorText-sub);}
 
@@ -94,7 +101,7 @@
 @media (max-width: 768px) {
     .aca_c, .aca_d{border-radius: 32px;}
     .aca_c02{gap: 44px;}
-    .aca_c02::before{left: 10px;}
+    .aca_c02::before, .aca_c02::after{left: 10px;}
     .aca_c02 > li, .aca_c02 > li:nth-child(even){grid-template-columns: 1fr;gap: 16px;padding-left: 40px;direction: ltr;}
     .aca_c02 > li::before{left: 10px;top: 10px;margin-top: 0;}
     .aca_c02 > li figure{order: 2;}
@@ -236,5 +243,30 @@
 
 <script src="../js/scrollfade.js"></script>
 <script src="../js/ac_common.js"></script>
+<script>
+/* 時間軸：捲動時實線跟著畫下去，經過的節點亮起來，照片微微視差 */
+(function () {
+    var ol = document.querySelector('.aca_c02'); if (!ol) return;
+    var lis = [].slice.call(ol.children), imgs = lis.map(function (li) { return li.querySelector('img'); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ol.style.setProperty('--p', 1); lis.forEach(function (li) { li.classList.add('is-on'); }); return; }
+    var tick = false;
+    function draw() {
+        tick = false;
+        var vh = innerHeight, mid = vh * .6, r = ol.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+        ol.style.setProperty('--p', p.toFixed(4));
+        var line = r.top + r.height * p;
+        lis.forEach(function (li, i) {
+            var b = li.getBoundingClientRect(), dot = innerWidth <= 768 ? b.top + 21 : b.top + b.height / 2;
+            li.classList.toggle('is-on', line >= dot - 1);
+            var f = imgs[i]; if (!f) return;
+            var c = (b.top + b.height / 2 - vh / 2) / vh;   /* -1～1：在畫面中央時為 0 */
+            f.style.setProperty('--y', (Math.max(-1, Math.min(1, c)) * -5).toFixed(2) + '%');
+        });
+    }
+    function req() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
+})();
+</script>
 </body>
 </html>
