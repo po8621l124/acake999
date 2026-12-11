@@ -30,7 +30,7 @@ jobs:
           TZ: Asia/Taipei
       - name: Commit
         run: |
-          git add -A data image html
+          git add -A data image html js/ac_layout.js
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
