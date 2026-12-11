@@ -4,3 +4,5 @@ ex.html
 inculde/
 # 從 IG／賣貨便抓下來的原始素材
 _raw/
+# Claude 的 /ig-sync skill 與同步紀錄（只在本機）
+.claude/
