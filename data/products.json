@@ -60,49 +60,57 @@
       "name": "原味",
       "group": "經典",
       "en": "Plain",
-      "featured": false
+      "featured": false,
+      "price": 65
     },
     {
       "name": "伯爵茶",
       "group": "經典",
       "en": "Earl Grey",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "純粹蜂蜜",
       "group": "經典",
       "en": "Honey",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "蔓越莓",
       "group": "經典",
       "en": "Cranberry",
-      "featured": false
+      "featured": false,
+      "price": 70
     },
     {
       "name": "藍莓",
       "group": "經典",
       "en": "Blueberry",
-      "featured": false
+      "featured": false,
+      "price": 70
     },
     {
       "name": "蘭姆酒葡萄乾",
       "group": "經典",
       "en": "Rum Raisin",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "英式經典奶酥",
       "group": "經典",
       "en": "Classic Crumble",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "鹹乳酪",
       "group": "經典",
       "en": "Savory Cheese",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "蜜漬橙片",
@@ -123,37 +131,43 @@
           "width": 1440,
           "height": 1440
         }
-      ]
+      ],
+      "price": 95
     },
     {
       "name": "草莓乳酪果餡",
       "group": "果香",
       "en": "Strawberry Cream Cheese",
-      "featured": false
+      "featured": false,
+      "price": 95
     },
     {
       "name": "綜合莓果奇亞籽乳酪",
       "group": "果香",
       "en": "Mixed Berry Chia Cheese",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "桑椹",
       "group": "果香",
       "en": "Mulberry",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "英式奶酥蘋果派",
       "group": "果香",
       "en": "Apple Crumble Pie",
-      "featured": false
+      "featured": false,
+      "price": 110
     },
     {
       "name": "草莓花生無違和",
       "group": "果香",
       "en": "Strawberry Peanut",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "滿嘴巧克力",
@@ -174,61 +188,71 @@
           "width": 1440,
           "height": 1440
         }
-      ]
+      ],
+      "price": 95
     },
     {
       "name": "巧克力",
       "group": "可可・堅果",
       "en": "Chocolate",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "黑森林",
       "group": "可可・堅果",
       "en": "Black Forest",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "焦糖核桃",
       "group": "可可・堅果",
       "en": "Caramel Walnut",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "海鹽栗子",
       "group": "可可・堅果",
       "en": "Sea Salt Chestnut",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "咖啡奶油乾酪杏仁脆片",
       "group": "可可・堅果",
       "en": "Coffee Cream Cheese Almond",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "純粹抹茶",
       "group": "茶香",
       "en": "Matcha",
-      "featured": false
+      "featured": false,
+      "price": 75
     },
     {
       "name": "泰式奶茶",
       "group": "茶香",
       "en": "Thai Milk Tea",
-      "featured": false
+      "featured": false,
+      "price": 85
     },
     {
       "name": "鐵觀音",
       "group": "茶香",
       "en": "Tieguanyin Oolong",
-      "featured": false
+      "featured": false,
+      "state": "paused"
     },
     {
       "name": "蜜橙烏龍茶",
       "group": "茶香",
       "en": "Orange Oolong",
-      "featured": false
+      "featured": false,
+      "price": 85
     }
   ],
   "products": [
@@ -241,7 +265,7 @@
       "featured": true,
       "myship": true,
       "shop": "scone",
-      "price": "NT$ 70 起",
+      "price": "NT$ 65 起",
       "summary": "近 30 種口味任選，每顆單獨包裝，冷凍保存、回烤即食。",
       "desc": "散發淡雅奶油與麵粉香氣，厚實柔鬆的口感，是經典的英式風味。\n\n司康接單後才開始製作，每顆都單獨包裝。冰在冷凍庫當儲糧，想吃的時候輕鬆加熱回烤，就像剛出爐一樣香氣四溢、蓬鬆濕潤。沏壺茶，搭配果醬或凝脂奶油（clotted cream）一起享用。",
       "specs": [
@@ -309,7 +333,8 @@
           "width": 1440,
           "height": 1440
         }
-      ]
+      ],
+      "price": "NT$ 75"
     },
     {
       "id": "swirl",
@@ -320,19 +345,23 @@
       "featured": false,
       "myship": true,
       "shop": "scone",
-      "price": "NT$ 70 起",
+      "price": "NT$ 95",
       "options": [
         {
-          "name": "榛果可可脆粒"
+          "name": "榛果可可脆粒",
+          "price": 95
         },
         {
-          "name": "肉桂球球捲"
+          "name": "肉桂球球捲",
+          "price": 95
         },
         {
-          "name": "南瓜有機籽"
+          "name": "南瓜有機籽",
+          "price": 95
         },
         {
-          "name": "紫薯地瓜"
+          "name": "紫薯地瓜",
+          "state": "paused"
         }
       ],
       "summary": "捲紋層次帶出酥鬆與綿密濕潤，口味依季節輪替。",
@@ -401,27 +430,27 @@
       "featured": false,
       "myship": true,
       "shop": "scone",
-      "price": "NT$ 180 起",
+      "price": "NT$ 105 起",
       "options": [
         {
           "name": "提拉米蘇司康",
-          "price": null
+          "price": 180
         },
         {
           "name": "桑椹果餡抹醬司康",
-          "price": null
+          "price": 150
         },
         {
           "name": "紅韻金花奶油乳酪司康",
-          "price": null
+          "price": 135
         },
         {
           "name": "香菜花生",
-          "price": null
+          "price": 105
         },
         {
           "name": "香菜檸香乳酪司康",
-          "price": null
+          "price": 135
         }
       ],
       "summary": "司康抹上自家抹醬，五種口味任選。",
@@ -451,7 +480,7 @@
       "name": "桑果夾心司康",
       "en": "Fresh Mulberry Scone",
       "category": "limited",
-      "status": "seasonal",
+      "status": "paused",
       "featured": false,
       "myship": false,
       "summary": "四月桑椹季限定，來得剛好，也剛好珍貴。",
@@ -481,7 +510,7 @@
       "name": "榴槤杯子司康",
       "en": "Durian Cup Scone",
       "category": "limited",
-      "status": "seasonal",
+      "status": "paused",
       "featured": false,
       "myship": false,
       "summary": "椰絲、榴槤泥、榴槤酥與司康，三層分明的杯子甜點。",
@@ -516,7 +545,7 @@
       "name": "一保堂穀香玄米茶司康",
       "en": "Genmaicha Scone",
       "category": "limited",
-      "status": "seasonal",
+      "status": "paused",
       "featured": false,
       "myship": false,
       "summary": "京都玄米茶的茶韻，遇上台灣爆米香。",
@@ -541,7 +570,7 @@
       "name": "松果巧克力司康",
       "en": "Pine Cone Chocolate Scone",
       "category": "limited",
-      "status": "seasonal",
+      "status": "paused",
       "featured": true,
       "myship": false,
       "summary": "聖誕節限定，糖粉像雪、可可奶酥像土壤。",
@@ -629,7 +658,7 @@
       "featured": false,
       "myship": true,
       "shop": "pantry",
-      "price": "NT$ 295 起",
+      "price": "NT$ 100 起",
       "options": [
         {
           "name": "香吉士 250g",
@@ -637,7 +666,7 @@
         },
         {
           "name": "香吉士 75g",
-          "price": null
+          "price": 100
         }
       ],
       "summary": "自家熬煮的香吉士果醬，最經典的司康吃法。",
@@ -693,7 +722,7 @@
         },
         {
           "name": "十入（買十片送一片）",
-          "price": null
+          "price": 800
         }
       ],
       "summary": "蜜漬橙片沾上巧克力，送禮自用都合適。",

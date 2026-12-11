@@ -56,6 +56,7 @@ content:
             options:
               values: [經典, 果香, 可可・堅果, 茶香]
           - { name: price, label: 單價（只填數字）, type: number, description: 例如 70；留空＝顯示英式經典司康的價格文字 }
+          - { name: state, label: 供應狀態, type: select, options: { values: [{ name: available, label: 可訂購 }, { name: paused, label: 暫停供應 }, { name: soldout, label: 已售完 }] }, description: 暫停或售完的會顯示小標、不能選 }
           - { name: en, label: 英文名稱, type: string, description: 卡片上的小字，例如 Earl Grey }
           - { name: summary, label: 一句話介紹（卡片上）, type: string, description: 沒填會顯示「每顆單獨包裝，冷凍保存、回烤即食。」 }
           - { name: desc, label: 完整介紹, type: text, description: 空一行就是分段；沒填就用英式經典司康的介紹 }
@@ -113,6 +114,8 @@ content:
               values:
                 - { name: regular, label: 常態供應 }
                 - { name: seasonal, label: 季節限定 }
+                - { name: paused, label: 暫停供應（賣貨便沒有：季節性停賣或缺料，不能預訂） }
+                - { name: soldout, label: 已售完（賣貨便庫存 0，不能預訂） }
                 - { name: ended, label: 本季已結束 }
           - name: featured
             label: 放到首頁「招牌選品」
@@ -142,6 +145,7 @@ content:
             fields:
               - { name: name, label: 選項名稱, type: string, required: true, description: 例如 三入、香吉士 250g }
               - { name: price, label: 價格（只填數字）, type: number, description: 例如 210；不知道或要報價就留空 }
+              - { name: state, label: 供應狀態, type: select, options: { values: [{ name: available, label: 可訂購 }, { name: paused, label: 暫停供應 }, { name: soldout, label: 已售完 }] }, description: 暫停或售完的會顯示小標、不能選 }
           - name: summary
             label: 一句話介紹（卡片上）
             type: string

@@ -20,7 +20,9 @@ def esc(s):
     return escape('' if s is None else str(s))
 
 
-STATUS = {'regular': '常態供應', 'seasonal': '季節限定', 'ended': '本季已結束'}
+STATUS = {'regular': '常態供應', 'seasonal': '季節限定', 'paused': '暫停供應', 'soldout': '已售完', 'ended': '本季已結束'}
+OFF = ('paused', 'soldout', 'ended')   # 不能預訂的狀態
+STATE_TXT = {'paused': '暫停', 'soldout': '售完'}   # 口味／規格的小標
 PLUS = ('<svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
         '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
 
@@ -65,7 +67,7 @@ def price(p):
 
 def via(p):
     """購買方式：7-11 有上架 → 可直接下單；沒有 → 需私訊預訂（已結束的不標）"""
-    if p.get('status') == 'ended':
+    if p.get('status') in OFF:
         return ''
     return ('<span class="ac_via is-shop">7-11 可直接下單</span>' if p.get('myship')
             else '<span class="ac_via">需私訊預訂</span>')
@@ -73,8 +75,9 @@ def via(p):
 
 def card(p, sizes, el='li', extra=''):
     s = p.get('status', 'regular')
-    tg = f'<span class="ac_tag">{esc(p["group"])}</span>' if p.get('flavor') else tag(p)
-    return (f'<{el} class="ac_prod{" is-ended" if s == "ended" else ""}" data-cat="{esc(p["category"])}" data-status="{esc(s)}"{extra}>'
+    tg = f'<span class="ac_tag">{esc(p["group"])}</span>' if p.get('flavor') and s not in OFF else tag(p)
+    cls = (' is-off' if s in OFF else '') + (' is-ended' if s == 'ended' else '')
+    return (f'<{el} class="ac_prod{cls}" data-cat="{esc(p["category"])}" data-status="{esc(s)}"{extra}>'
             f'<figure>{img(p["images"][0], sizes, p.get("alt") or p["name"])}{tg}</figure>'
             f'<button class="ac_prod_open" type="button" data-prod="{esc(p["id"])}" aria-label="查看「{esc(p["name"])}」詳情"></button>'
             f'<div class="ac_prod_txt"><em>{esc(p["en"])}</em><h3>{esc(p["name"])}</h3><p>{esc(p.get("summary"))}</p>{via(p)}'
@@ -101,7 +104,7 @@ def flavor_products():
         out.append({
             'id': 'flv-' + f['name'], 'parent': 'classic', 'flavor': f['name'], 'group': f['group'], 'gi': gi[f['group']],
             'name': f['name'], 'alt': f['name'] + '司康', 'en': f.get('en') or '', 'category': base['category'],
-            'status': 'regular', 'myship': base.get('myship'), 'shop': base.get('shop'), 'featured': f.get('featured'),
+            'status': f.get('state') if f.get('state') in ('paused', 'soldout') else 'regular', 'myship': base.get('myship'), 'shop': base.get('shop'), 'featured': f.get('featured'),
             'price': f'NT$ {pr:,.0f}' if isinstance(pr, (int, float)) and pr > 0 else price_text(base),
             'summary': f.get('summary') or '每顆單獨包裝，冷凍保存、回烤即食。', 'desc': f.get('desc') or base.get('desc', ''),
             'specs': [s for s in base.get('specs') or [] if s.get('name') != '口味'],
@@ -194,7 +197,8 @@ filters = ['<li><button type="button" data-filter="all" aria-pressed="true"><spa
 
 groups = []
 for g in dict.fromkeys(f['group'] for f in P['flavors']):
-    names = ''.join(f'<li>{esc(f["name"])}</li>' for f in P['flavors'] if f['group'] == g)
+    names = ''.join(f'<li class="is-off">{esc(f["name"])}<small>{STATE_TXT[f["state"]]}</small></li>' if f.get('state') in STATE_TXT
+                    else f'<li>{esc(f["name"])}</li>' for f in P['flavors'] if f['group'] == g)
     groups.append(f'<div class="acp_c_grp"><h3>{esc(g)}</h3><ul>{names}</ul></div>')
 
 ld = {

@@ -457,13 +457,15 @@ figure [class^="anima_"]{transition: filter 1.1s ease .3s, opacity 1.1s ease .3s
 .hs_box .ac_tag{display: inline-flex;align-items: center;padding: 3px 12px;border-radius: 30px;background: var(--color-butter);font-family: var(--Kaifont);font-weight: 700;font-size: 13px;line-height: 1.6;letter-spacing: .1em;color: var(--colorText);}
 .hs_box .ac_tag.is-seasonal{background: var(--color-Main);color: #fff;}
 .hs_box .ac_tag.is-ended{background: var(--colorText);color: var(--colorText-whi);}
+.hs_box .ac_tag.is-paused{background: #E4D9C6;color: var(--colorText-sub);}
+.hs_box .ac_tag.is-soldout{background: var(--colorText-sub);color: #fff;}
 
 /* ---------- 商品卡 ac_prod：白色圓角卡 ---------- */
 .ac_prod{position: relative;display: flex;flex-direction: column;height: 100%;padding: 10px 10px 16px;border-radius: 24px;background: #fff;transition: transform .45s var(--ease), box-shadow .45s;}
 .ac_prod:hover{transform: translateY(-6px);box-shadow: 0 22px 40px -24px rgba(var(--rgb_cocoa),.55);}
 .ac_prod figure{position: relative;overflow: hidden;border-radius: 18px;background: var(--color-bg2);}
 .ac_prod figure img{width: 100%;height: auto;aspect-ratio: 1 / 1;object-fit: cover;transition: transform 1s var(--ease), filter .6s;}
-.ac_prod.is-ended figure img{filter: saturate(.4) brightness(1.05);}
+.ac_prod.is-off figure img{filter: saturate(.4) brightness(1.05);}
 .ac_prod figure .ac_tag{position: absolute;top: 10px;left: 10px;z-index: 1;}
 .hs_box .ac_pdw h2 small{margin-left: 8px;font-size: .6em;letter-spacing: .1em;color: var(--colorText-sub);}
 .ac_prod_open{position: absolute;inset: 0;z-index: 2;width: 100%;background: none;cursor: pointer;border-radius: 24px;}
@@ -484,7 +486,10 @@ figure [class^="anima_"]{transition: filter 1.1s ease .3s, opacity 1.1s ease .3s
 .ac_add.is-added{background: var(--color-Main);color: #fff;transform: none;}
 .ac_add.is-added .plus{opacity: 0;transform: scale(.4);}
 .ac_add.is-added .ok{opacity: 1;transform: none;}
-.ac_prod.is-ended .ac_add{display: none;}
+.ac_prod.is-off .ac_add{display: none;}
+/* 口味／規格的「暫停」「售完」小標 */
+.hs_box .ac_chip i.is-off{font-style: normal;font-size: 11px;letter-spacing: .04em;padding: 1px 7px;margin-left: 6px;border-radius: 10px;background: #E4D9C6;color: var(--colorText-sub);}
+.hs_box .ac_dw_via.is-off{background: #F1EADF;}
 
 /* 購買方式標籤：7-11 可直接下單／需私訊預訂 */
 .hs_box .ac_via{display: inline-flex;align-items: center;gap: 6px;align-self: flex-start;margin-top: 10px;padding: 3px 11px 3px 9px;border-radius: 20px;background: var(--color-bg2);font-size: 12px;line-height: 1.6;letter-spacing: .06em;color: var(--colorText);}

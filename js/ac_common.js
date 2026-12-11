@@ -322,7 +322,10 @@
     var DATA = JSON.parse(window.acJson(dataEl));
     var byId = {};
     DATA.products.forEach(function (p) { byId[p.id] = p; });
-    var STATUS = { regular: '常態供應', seasonal: '季節限定', ended: '本季已結束' };
+    var STATUS = { regular: '常態供應', seasonal: '季節限定', paused: '暫停供應', soldout: '已售完', ended: '本季已結束' };
+    /* 不能預訂：整個商品（暫停供應／已售完／本季已結束），或某個口味／規格（state: paused／soldout） */
+    window.acOff = function (s) { return s === 'paused' || s === 'soldout' || s === 'ended'; };
+    var STATE_TXT = { paused: '暫停', soldout: '售完' };
     window.AC_DATA = DATA;
     /* 商品在哪個 7-11 賣場（products.json 的 shop → shops 的網址）；沒設定就用司康賣場 */
     window.acShopUrl = function (p) {
@@ -373,16 +376,21 @@
     /* 口味／規格膠囊：點一下加一份，數量顯示在膠囊上 */
     function chipsHtml() {
         var list = curP.id === 'classic' ? DATA.flavors.filter(function (f) { return !(f.images && f.images.length); }) : window.acOpts(curP);
-        var off = curP.status === 'ended';
+        var offAll = window.acOff(curP.status);
         return list.map(function (f) {
             var q = window.acBag.qty(curP.id + '|' + f.name), pr = window.AC_SHOW_PRICES !== false && typeof f.price === 'number' && f.price > 0 ? window.acMoney(f.price) : '';
-            return '<button class="ac_chip' + (q ? ' is-on' : '') + '" type="button"' + (off ? ' disabled' : ' data-flv="' + esc(f.name) + '"') + '><span>' + esc(f.name) + (pr ? '<i>' + pr + '</i>' : '') + '</span><b>' + q + '</b></button>';
+            var st = STATE_TXT[f.state], off = offAll || !!st;
+            return '<button class="ac_chip' + (q ? ' is-on' : '') + '" type="button"' + (off ? ' disabled' : ' data-flv="' + esc(f.name) + '"') + '><span>' + esc(f.name) + (st ? '<i class="is-off">' + st + '</i>' : pr ? '<i>' + pr + '</i>' : '') + '</span><b>' + q + '</b></button>';
         }).join('');
     }
     function hasChips(p) { return p.id === 'classic' || window.acOpts(p).length > 0; }
     function renderFoot() {
         if (curP.status === 'ended') {
             foot.innerHTML = '<a class="ac_btn" href="' + window.AC_LINKS.ig + '" target="_blank" rel="noopener"><span>本季已結束・追蹤 IG 等下一檔</span><i></i></a>';
+        } else if (curP.status === 'paused') {
+            foot.innerHTML = '<a class="ac_btn" href="' + window.AC_LINKS.line + '" target="_blank" rel="noopener"><span>暫停供應・私訊詢問何時恢復</span><i></i></a>';
+        } else if (curP.status === 'soldout') {
+            foot.innerHTML = '<a class="ac_btn" href="' + window.AC_LINKS.ig + '" target="_blank" rel="noopener"><span>已售完・補貨會在 IG 公告</span><i></i></a>';
         } else if (hasChips(curP) && curP.myship) {
             foot.innerHTML = '<a class="ac_btn fill" href="' + window.acShopUrl(curP) + '" target="_blank" rel="noopener"><span>到 7-11 賣貨便下單</span><i></i></a>' +
                 '<button class="ac_btn ac_pdw_bag" type="button"><span>看私訊清單</span><i></i></button>';
@@ -412,12 +420,15 @@
             '<span class="ac_tag' + (p.status !== 'regular' ? ' is-' + p.status : '') + '">' + STATUS[p.status] + '</span>' +
             '<em>' + esc(p.en) + '</em><h2 id="ac_pdw_h">' + esc(p.name) + (p.parent ? '<small>司康</small>' : '') + '</h2>' +
             (window.AC_SHOW_PRICES === false ? '' : p.price ? '<span class="ac_price">' + esc(p.price) + '</span>' : '<span class="ac_price is-ask">價格請私訊詢問</span>') +
-            (p.status === 'ended' ? '' : p.myship
+            (p.status === 'paused' ? '<p class="ac_dw_via is-off"><b>暫停供應</b>季節性停賣或備料中，目前不能預訂；想知道何時恢復，可以私訊詢問。</p>'
+                : p.status === 'soldout' ? '<p class="ac_dw_via is-off"><b>已售完</b>賣貨便目前賣完了，補貨後會再開放預訂。</p>'
+                : p.status === 'ended' ? '' : p.myship
                 ? '<p class="ac_dw_via is-shop"><b>7-11 可直接下單</b>可以到賣貨便直接付款下單；想混搭口味、指定取貨日或自取，再加入私訊清單。</p>'
                 : '<p class="ac_dw_via"><b>需私訊預訂</b>這款沒有上架賣貨便，請加入私訊清單，整理好後傳給 A娜 確認。</p>') +
             '<p class="ac_dw_desc">' + esc(p.desc) + '</p>' +
             (p.id === 'classic' ? '<div class="ac_dw_flv_t"><b>選口味加入私訊清單</b><p>點一下加一顆，可以混搭多種口味。想直接付款，請到 7-11 賣貨便選口味下單。</p><div class="ac_dw_flv">' + chipsHtml() + '</div></div>'
                 : hasChips(p) && p.status === 'ended' ? '<div class="ac_dw_flv_t is-off"><b>本檔規格</b><p>這一檔已經結束，暫時不能預訂。下一檔會在 IG 公告。</p><div class="ac_dw_flv">' + chipsHtml() + '</div></div>'
+                : hasChips(p) && window.acOff(p.status) ? '<div class="ac_dw_flv_t is-off"><b>規格</b><p>目前不能預訂。</p><div class="ac_dw_flv">' + chipsHtml() + '</div></div>'
                 : hasChips(p) ? '<div class="ac_dw_flv_t"><b>選規格加入私訊清單</b><p>點一下加一份，可以混搭不同規格。' + (p.myship ? '想直接付款，請到 7-11 賣貨便下單。' : '') + '</p><div class="ac_dw_flv">' + chipsHtml() + '</div></div>' : '') +
             (specs ? '<dl class="ac_dw_spec">' + specs + '</dl>' : '') +
             '<div class="ac_dw_links">' + links + '</div>';
