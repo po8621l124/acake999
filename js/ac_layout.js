@@ -9,7 +9,8 @@
     var IG = 'https://www.instagram.com/acake999/';
     var FB = 'https://www.facebook.com/aaa.cake/';
     var LINE = 'https://page.line.me/yzg4109n';
-    var SHOP = 'https://myship.7-11.com.tw/general/detail/GM2601282916278';
+    var SHOP = 'https://myship.7-11.com.tw/general/detail/GM2601282916278';   /* 預設（司康賣場）；各商品的賣場寫在 data/products.json 的 shops */
+    var SHOPS_PAGE = 'order.html#shops';   /* 三個賣場的入口 */
     window.AC_LINKS = { ig: IG, fb: FB, line: LINE, shop: SHOP };
 
     var fbIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3H17v3.5h-2.2a1 1 0 0 0-1 1V10H17l-.5 3.5h-2.7V21h-3.6v-7.5H8V10h2.2V7a4 4 0 0 1 4-4z"/></svg>';
@@ -93,8 +94,8 @@
                     '<li>' +
                         '<span class="ac_footer_ico">' + bagIcon + '</span>' +
                         '<h3>線上訂購</h3>' +
-                        '<p>7-11 賣貨便冷凍店到店，接單後製作，約 5 個工作天出貨。</p>' +
-                        '<a href="' + SHOP + '" target="_blank" rel="noopener">前往賣貨便' + footArw + '</a>' +
+                        '<p>7-11 賣貨便店到店，分司康、果醬橙條、派系甜點三個賣場。</p>' +
+                        '<a href="' + SHOPS_PAGE + '">看三個賣場' + footArw + '</a>' +
                     '</li>' +
                     '<li>' +
                         '<span class="ac_footer_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 11L12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/></svg></span>' +
@@ -127,7 +128,7 @@
                     '<div class="ac_bag_head"><em>Message List</em><h2 id="ac_bag_h">私訊清單</h2><p>這不是購物車，網站不能結帳。清單會整理成一段訊息，傳到 IG 或 LINE，等 A娜 回覆確認數量、價格與取貨時間，才算訂好。</p></div>' +
                     '<ul class="ac_bag_list"></ul>' +
                     '<div class="ac_bag_empty" hidden><img class="ac_empty_deco" src="../image/acake/deco/scone.webp" alt="" width="120" height="102" loading="lazy"><p>清單還是空的</p><a class="ac_btn" href="products.html#menu"><span>去挑商品</span><i></i></a></div>' +
-                    '<div class="ac_bag_sum"><p>想直接付款下單？標示「7-11 可直接下單」的商品，可以到 <a href="' + SHOP + '" target="_blank" rel="noopener">7-11 賣貨便</a> 結帳，不必私訊。</p></div>' +
+                    '<div class="ac_bag_sum"><p>想直接付款下單？標示「7-11 可直接下單」的商品，可以到 <a href="' + SHOPS_PAGE + '">7-11 賣貨便</a> 結帳，不必私訊。</p></div>' +
                 '</div>' +
                 '<div class="ac_dw_foot">' +
                     '<a class="ac_btn fill ac_bag_go" href="order.html#helper"><span>整理成私訊文字</span><i></i></a>' +

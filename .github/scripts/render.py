@@ -96,7 +96,7 @@ def flavor_products():
         out.append({
             'id': 'flv-' + f['name'], 'parent': 'classic', 'flavor': f['name'], 'group': f['group'], 'gi': gi[f['group']],
             'name': f['name'], 'alt': f['name'] + '司康', 'en': f.get('en') or '', 'category': base['category'],
-            'status': 'regular', 'myship': base.get('myship'), 'featured': f.get('featured'),
+            'status': 'regular', 'myship': base.get('myship'), 'shop': base.get('shop'), 'featured': f.get('featured'),
             'price': f'NT$ {pr:,.0f}' if isinstance(pr, (int, float)) and pr > 0 else price_text(base),
             'summary': f.get('summary') or '每顆單獨包裝，冷凍保存、回烤即食。', 'desc': f.get('desc') or base.get('desc', ''),
             'specs': [s for s in base.get('specs') or [] if s.get('name') != '口味'],
@@ -110,9 +110,9 @@ FLV = flavor_products()
 
 def data_json():
     """頁面 JS 用的精簡資料（抽屜、私訊小幫手）"""
-    keep = ('id', 'name', 'en', 'category', 'status', 'myship', 'summary', 'desc', 'specs', 'options', 'instagram', 'images',
+    keep = ('id', 'name', 'en', 'category', 'status', 'myship', 'shop', 'summary', 'desc', 'specs', 'options', 'instagram', 'images',
             'parent', 'flavor', 'group', 'gi')
-    d = {'categories': P['categories'], 'flavors': P['flavors'],
+    d = {'categories': P['categories'], 'flavors': P['flavors'], 'shops': P.get('shops', []),
          'products': [dict({k: p.get(k) for k in keep}, price=price_text(p)) for p in P['products'] + FLV]}
     return json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -233,7 +233,11 @@ put('html/markets.html', {
     'markets:data': mk_data(),
 })
 
+ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+shop_list = ''.join(f'<li><a href="{esc(sh["url"])}" target="_blank" rel="noopener"><b>{esc(sh["name"])}</b>{ARW}</a></li>' for sh in P.get('shops', []))
+
 put('html/order.html', {
+    'shops:list': shop_list,
     'products:data': data_json(),
     'markets:options': mk_opts(),
     'markets:data': mk_data(),

@@ -16,9 +16,14 @@ content:
       - name: _說明
         type: text
         hidden: true
-      - name: order_url
-        label: 7-11 賣貨便網址
-        type: string
+      - name: shops
+        label: 7-11 賣貨便賣場（代碼不要改；賣場名稱、網址可以改）
+        type: object
+        list: true
+        fields:
+          - { name: id, label: 代碼（不要改）, type: string }
+          - { name: name, label: 賣場名稱, type: string }
+          - { name: url, label: 賣場網址, type: string }
       - name: categories
         label: 分類（改這裡要同步改下面商品的分類選項，請找工程師）
         type: object
@@ -112,6 +117,15 @@ content:
             label: 7-11 賣貨便有上架（可直接下單）
             type: boolean
             description: 沒勾的商品會標示「需私訊預訂」
+          - name: shop
+            label: 在哪個 7-11 賣場
+            type: select
+            description: 有勾「7-11 賣貨便有上架」才需要選；網站的「到 7-11 賣貨便下單」會連到這個賣場
+            options:
+              values:
+                - { name: scone, label: 冷凍賣場｜司康 }
+                - { name: pantry, label: 常溫賣場｜蜜漬橙條＆果醬 }
+                - { name: dessert, label: 冷凍賣場｜派系甜點 }
           - name: price
             label: 價格文字
             type: string

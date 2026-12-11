@@ -1,6 +1,22 @@
 {
-  "_說明": "商品資料。新增商品：在 products 加一筆，順序＝網站上的順序。category 要對應 categories 的 id。status：regular＝常態供應、seasonal＝季節／活動限定、ended＝本季已結束（卡片會顯示「本季已結束」）。images 第一張是封面，存檔後系統會自動轉 webp、補 width／height。featured: true 會出現在首頁「招牌選品」。myship: true 表示 7-11 賣貨便有上架，網站會顯示「7-11 可直接下單」，否則顯示「需私訊預訂」。desc 裡的 \\n\\n 是分段。options＝客人可直接點選的規格（例如 三入／六入、果醬口味），每個可填價格，會帶進私訊清單與訊息；flavors 的 price 是該口味單價。 flavors 有照片的口味會在「司康」分類獨立成一張卡，沒照片的收在「英式經典司康」卡裡選；summary／desc 沒填會用預設介紹。",
-  "order_url": "https://myship.7-11.com.tw/general/detail/GM2601282916278",
+  "_說明": "商品資料。新增商品：在 products 加一筆，順序＝網站上的順序。category 要對應 categories 的 id。status：regular＝常態供應、seasonal＝季節／活動限定、ended＝本季已結束（卡片會顯示「本季已結束」）。images 第一張是封面，存檔後系統會自動轉 webp、補 width／height。featured: true 會出現在首頁「招牌選品」。myship: true 表示 7-11 賣貨便有上架，網站會顯示「7-11 可直接下單」，否則顯示「需私訊預訂」；shop 選它在哪個賣場（shops 的 id），「到 7-11 賣貨便下單」會連到那個賣場。desc 裡的 \\n\\n 是分段。options＝客人可直接點選的規格（例如 三入／六入、果醬口味），每個可填價格，會帶進私訊清單與訊息；flavors 的 price 是該口味單價。 flavors 有照片的口味會在「司康」分類獨立成一張卡，沒照片的收在「英式經典司康」卡裡選；summary／desc 沒填會用預設介紹。",
+  "shops": [
+    {
+      "id": "scone",
+      "name": "冷凍賣場｜司康",
+      "url": "https://myship.7-11.com.tw/general/detail/GM2601282916278"
+    },
+    {
+      "id": "pantry",
+      "name": "常溫賣場｜蜜漬橙條＆果醬",
+      "url": "https://myship.7-11.com.tw/general/detail/GM2607142843151"
+    },
+    {
+      "id": "dessert",
+      "name": "冷凍賣場｜派系甜點",
+      "url": "https://myship.7-11.com.tw/general/detail/GM2610147957474"
+    }
+  ],
   "categories": [
     {
       "id": "scone",
@@ -223,6 +239,7 @@
       "status": "regular",
       "featured": true,
       "myship": true,
+      "shop": "scone",
       "price": "NT$ 70 起",
       "summary": "近 30 種口味任選，每顆單獨包裝，冷凍保存、回烤即食。",
       "desc": "散發淡雅奶油與麵粉香氣，厚實柔鬆的口感，是經典的英式風味。\n\n司康接單後才開始製作，每顆都單獨包裝。冰在冷凍庫當儲糧，想吃的時候輕鬆加熱回烤，就像剛出爐一樣香氣四溢、蓬鬆濕潤。沏壺茶，搭配果醬或凝脂奶油（clotted cream）一起享用。",
@@ -300,6 +317,7 @@
       "status": "regular",
       "featured": false,
       "myship": true,
+      "shop": "scone",
       "price": "NT$ 70 起",
       "options": [
         {
@@ -345,6 +363,7 @@
       "status": "regular",
       "featured": true,
       "myship": true,
+      "shop": "scone",
       "price": "NT$ 135",
       "summary": "厚切司康夾入滿滿紅豆餡，一顆就很有份量。",
       "desc": "把司康對切成厚片，夾入滿滿的紅豆餡。外層酥香、內餡綿密，是一顆就很有份量的點心。市集上另有芋頭厚片司康不定期登場。",
@@ -379,6 +398,7 @@
       "status": "regular",
       "featured": false,
       "myship": true,
+      "shop": "scone",
       "price": "NT$ 135",
       "summary": "抹上自家熬煮的桑椹果餡，酸甜剛好。",
       "desc": "每年四月親自到桑園採收、挑果，熬成自家的桑椹果餡，再滿滿抹在司康上。桑椹的季節很短，果醬用完就要等下一次採收期。",
@@ -558,6 +578,7 @@
       "status": "regular",
       "featured": true,
       "myship": true,
+      "shop": "dessert",
       "price": "NT$ 210 起",
       "options": [
         {
@@ -607,6 +628,7 @@
       "status": "regular",
       "featured": false,
       "myship": true,
+      "shop": "pantry",
       "price": "NT$ 295 起",
       "options": [
         {
@@ -640,6 +662,7 @@
       "status": "regular",
       "featured": false,
       "myship": true,
+      "shop": "pantry",
       "price": "NT$ 150",
       "summary": "低溫蜜漬的橙皮，配茶、入菜、做甜點都好。",
       "desc": "與蜜漬橙片司康同一批細心照顧的香橙，切成條狀低溫蜜漬，保留橙皮的清香與微苦。",
@@ -665,6 +688,7 @@
       "status": "regular",
       "featured": false,
       "myship": true,
+      "shop": "dessert",
       "price": "NT$ 750（十入）",
       "options": [
         {

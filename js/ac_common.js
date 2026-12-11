@@ -323,6 +323,12 @@
     DATA.products.forEach(function (p) { byId[p.id] = p; });
     var STATUS = { regular: '常態供應', seasonal: '季節限定', ended: '本季已結束' };
     window.AC_DATA = DATA;
+    /* 商品在哪個 7-11 賣場（products.json 的 shop → shops 的網址）；沒設定就用司康賣場 */
+    window.acShopUrl = function (p) {
+        var id = (p && p.shop) || 'scone', s = (DATA.shops || []).filter(function (x) { return x.id === id; })[0];
+        return s ? s.url : window.AC_LINKS.shop;
+    };
+    [].forEach.call(document.querySelectorAll('a[data-shop]'), function (a) { a.href = window.acShopUrl({ shop: a.getAttribute('data-shop') }); });
 
     function addProduct(p, n, opt) {
         /* 口味卡：算在英式經典司康底下，口味當規格 */
@@ -377,12 +383,12 @@
         if (curP.status === 'ended') {
             foot.innerHTML = '<a class="ac_btn" href="' + window.AC_LINKS.ig + '" target="_blank" rel="noopener"><span>本季已結束・追蹤 IG 等下一檔</span><i></i></a>';
         } else if (hasChips(curP) && curP.myship) {
-            foot.innerHTML = '<a class="ac_btn fill" href="' + window.AC_LINKS.shop + '" target="_blank" rel="noopener"><span>到 7-11 賣貨便下單</span><i></i></a>' +
+            foot.innerHTML = '<a class="ac_btn fill" href="' + window.acShopUrl(curP) + '" target="_blank" rel="noopener"><span>到 7-11 賣貨便下單</span><i></i></a>' +
                 '<button class="ac_btn ac_pdw_bag" type="button"><span>看私訊清單</span><i></i></button>';
         } else if (hasChips(curP)) {
             foot.innerHTML = '<button class="ac_btn fill ac_pdw_bag" type="button"><span>看私訊清單</span><i></i></button>';
         } else if (curP.myship) {
-            foot.innerHTML = '<a class="ac_btn fill" href="' + window.AC_LINKS.shop + '" target="_blank" rel="noopener"><span>到 7-11 賣貨便下單</span><i></i></a>' +
+            foot.innerHTML = '<a class="ac_btn fill" href="' + window.acShopUrl(curP) + '" target="_blank" rel="noopener"><span>到 7-11 賣貨便下單</span><i></i></a>' +
                 '<button class="ac_btn ac_pdw_add" type="button"><span>加入私訊清單</span><i></i></button>';
         } else {
             foot.innerHTML = qtyHtml(curQ) + '<button class="ac_btn fill ac_pdw_add" type="button"><span>加入私訊清單</span><i></i></button>';
@@ -399,7 +405,7 @@
         thumbs.hidden = p.images.length < 2;
         setImg(0);
         var specs = (p.specs || []).map(function (s) { return '<dt>' + esc(s.name) + '</dt><dd>' + esc(s.value) + '</dd>'; }).join('');
-        var links = '<a href="' + window.AC_LINKS.shop + '" target="_blank" rel="noopener">' + window.AC_ICONS.bag + '7-11 賣貨便</a>' +
+        var links = (p.myship ? '<a href="' + window.acShopUrl(p) + '" target="_blank" rel="noopener">' + window.AC_ICONS.bag + '7-11 賣貨便</a>' : '') +
             (p.instagram ? '<a href="https://www.instagram.com/p/' + esc(p.instagram) + '/" target="_blank" rel="noopener">' + window.AC_ICONS.ig + '看 IG 貼文</a>' : '');
         txt.innerHTML =
             '<span class="ac_tag' + (p.status !== 'regular' ? ' is-' + p.status : '') + '">' + STATUS[p.status] + '</span>' +
