@@ -16,6 +16,10 @@ content:
       - name: _說明
         type: text
         hidden: true
+      - name: show_prices
+        label: 網站顯示價格
+        type: boolean
+        description: 關閉時商品卡、詳情、清單、私訊訊息都不顯示價格（下面的價格資料照樣保留）。跟老闆確認好價格再打開。
       - name: shops
         label: 7-11 賣貨便賣場（代碼不要改；賣場名稱、網址可以改）
         type: object

@@ -12,6 +12,8 @@
     var SHOP = 'https://myship.7-11.com.tw/general/detail/GM2601282916278';   /* 預設（司康賣場）；各商品的賣場寫在 data/products.json 的 shops */
     var SHOPS_PAGE = 'order.html#shops';   /* 三個賣場的入口 */
     window.AC_LINKS = { ig: IG, fb: FB, line: LINE, shop: SHOP };
+    /* 網站顯示價格：由 render.py 依 data/products.json 的 show_prices 寫入，不要手動改 */
+    window.AC_SHOW_PRICES = /*prices*/false/*/prices*/;
 
     var fbIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3H17v3.5h-2.2a1 1 0 0 0-1 1V10H17l-.5 3.5h-2.7V21h-3.6v-7.5H8V10h2.2V7a4 4 0 0 1 4-4z"/></svg>';
     var igIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>';

@@ -1,5 +1,6 @@
 {
-  "_說明": "商品資料。新增商品：在 products 加一筆，順序＝網站上的順序。category 要對應 categories 的 id。status：regular＝常態供應、seasonal＝季節／活動限定、ended＝本季已結束（卡片會顯示「本季已結束」）。images 第一張是封面，存檔後系統會自動轉 webp、補 width／height。featured: true 會出現在首頁「招牌選品」。myship: true 表示 7-11 賣貨便有上架，網站會顯示「7-11 可直接下單」，否則顯示「需私訊預訂」；shop 選它在哪個賣場（shops 的 id），「到 7-11 賣貨便下單」會連到那個賣場。desc 裡的 \\n\\n 是分段。options＝客人可直接點選的規格（例如 三入／六入、果醬口味），每個可填價格，會帶進私訊清單與訊息；flavors 的 price 是該口味單價。 flavors 有照片的口味會在「司康」分類獨立成一張卡，沒照片的收在「英式經典司康」卡裡選；summary／desc 沒填會用預設介紹。",
+  "_說明": "商品資料。新增商品：在 products 加一筆，順序＝網站上的順序。category 要對應 categories 的 id。status：regular＝常態供應、seasonal＝季節／活動限定、ended＝本季已結束（卡片會顯示「本季已結束」）。images 第一張是封面，存檔後系統會自動轉 webp、補 width／height。featured: true 會出現在首頁「招牌選品」。myship: true 表示 7-11 賣貨便有上架，網站會顯示「7-11 可直接下單」，否則顯示「需私訊預訂」；shop 選它在哪個賣場（shops 的 id），「到 7-11 賣貨便下單」會連到那個賣場。desc 裡的 \\n\\n 是分段。options＝客人可直接點選的規格（例如 三入／六入、果醬口味），每個可填價格，會帶進私訊清單與訊息；flavors 的 price 是該口味單價。 flavors 有照片的口味會在「司康」分類獨立成一張卡，沒照片的收在「英式經典司康」卡裡選；summary／desc 沒填會用預設介紹。 show_prices：網站要不要顯示價格（關閉時價格資料保留，只是不顯示）。",
+  "show_prices": false,
   "shops": [
     {
       "id": "scone",
@@ -282,7 +283,8 @@
       "category": "scone",
       "status": "regular",
       "featured": true,
-      "myship": false,
+      "myship": true,
+      "shop": "scone",
       "summary": "日本八幡屋礒五郎七味粉＋墨西哥辣椒，溫潤不嗆的辣。",
       "desc": "整體辣度適中，口感溫和。\n\n嚴選日本八幡屋礒五郎唐辛子七味粉，古老的醇香底韻注入西式甜點；墨西哥辣椒的鮮辣與辣起司的濃郁起司香氣相輔相成，交織出絲絲入扣的辛香層次。\n\n司康主要呈現溫潤不嗆的辣感，讓你越吃越香。",
       "specs": [
@@ -391,25 +393,43 @@
       ]
     },
     {
-      "id": "mulberry-jam",
-      "name": "桑椹抹醬司康",
-      "en": "Mulberry Jam Scone",
+      "id": "spread",
+      "name": "抹醬系司康",
+      "en": "Scones with Spread",
       "category": "special",
       "status": "regular",
       "featured": false,
       "myship": true,
       "shop": "scone",
-      "price": "NT$ 135",
-      "summary": "抹上自家熬煮的桑椹果餡，酸甜剛好。",
-      "desc": "每年四月親自到桑園採收、挑果，熬成自家的桑椹果餡，再滿滿抹在司康上。桑椹的季節很短，果醬用完就要等下一次採收期。",
-      "specs": [
+      "price": "NT$ 180 起",
+      "options": [
         {
-          "name": "規格",
-          "value": "一入"
+          "name": "提拉米蘇司康",
+          "price": null
         },
         {
+          "name": "桑椹果餡抹醬司康",
+          "price": null
+        },
+        {
+          "name": "紅韻金花奶油乳酪司康",
+          "price": null
+        },
+        {
+          "name": "香菜花生",
+          "price": null
+        },
+        {
+          "name": "香菜檸香乳酪司康",
+          "price": null
+        }
+      ],
+      "summary": "司康抹上自家抹醬，五種口味任選。",
+      "desc": "每年四月親自到桑園採收、挑果，熬成自家的桑椹果餡，再滿滿抹在司康上。桑椹的季節很短，果醬用完就要等下一次採收期。\n\n以焙火香氣醇厚的紅烏龍茶為底，揉入帶有自然甘甜的蜜漬金針花，頂層抹上特製金針花風味奶油乳酪。\n\n醇厚的茶香、金針花的細緻花香與濃郁滑順的乳香相互交織，彷彿置身花東的暖陽與風土中。",
+      "specs": [
+        {
           "name": "供應",
-          "value": "依桑椹果餡存量"
+          "value": "依各抹醬存量"
         }
       ],
       "instagram": "DWoQR85kdUB",
@@ -417,6 +437,11 @@
         {
           "src": "p_jamscone.webp",
           "width": 2000,
+          "height": 2000
+        },
+        {
+          "src": "p_oolong.webp",
+          "width": 1599,
           "height": 2000
         }
       ]
@@ -508,31 +533,6 @@
           "src": "p_genmai.webp",
           "width": 1350,
           "height": 1688
-        }
-      ]
-    },
-    {
-      "id": "oolong",
-      "name": "紅韻金花奶油乳酪司康",
-      "en": "Red Oolong Scone with Daylily Cream Cheese",
-      "category": "limited",
-      "status": "seasonal",
-      "featured": false,
-      "myship": false,
-      "summary": "紅烏龍茶底、蜜漬金針花，花東風土的台味甜點。",
-      "desc": "以焙火香氣醇厚的紅烏龍茶為底，揉入帶有自然甘甜的蜜漬金針花，頂層抹上特製金針花風味奶油乳酪。\n\n醇厚的茶香、金針花的細緻花香與濃郁滑順的乳香相互交織，彷彿置身花東的暖陽與風土中。",
-      "specs": [
-        {
-          "name": "供應",
-          "value": "活動期間限定"
-        }
-      ],
-      "instagram": "DbihP44RSjj",
-      "images": [
-        {
-          "src": "p_oolong.webp",
-          "width": 1599,
-          "height": 2000
         }
       ]
     },
@@ -636,16 +636,12 @@
           "price": 295
         },
         {
-          "name": "綜合莓果 250g",
-          "price": 295
-        },
-        {
-          "name": "桑椹 250g",
-          "price": 295
+          "name": "香吉士 75g",
+          "price": null
         }
       ],
-      "summary": "香吉士、綜合莓果、桑椹，最經典的司康吃法。",
-      "desc": "自家熬煮的果醬，抹在溫熱的司康上，是最經典的英式吃法。桑椹果醬使用親自採收的桑果，數量有限。",
+      "summary": "自家熬煮的香吉士果醬，最經典的司康吃法。",
+      "desc": "自家熬煮的果醬，抹在溫熱的司康上，是最經典的英式吃法。",
       "images": [
         {
           "src": "p_jam.webp",
@@ -689,15 +685,15 @@
       "featured": false,
       "myship": true,
       "shop": "dessert",
-      "price": "NT$ 750（十入）",
+      "price": "NT$ 80 起",
       "options": [
-        {
-          "name": "十入",
-          "price": 750
-        },
         {
           "name": "一入",
           "price": 80
+        },
+        {
+          "name": "十入（買十片送一片）",
+          "price": null
         }
       ],
       "summary": "蜜漬橙片沾上巧克力，送禮自用都合適。",

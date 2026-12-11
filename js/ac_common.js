@@ -174,6 +174,7 @@
     };
     /* 清單裡的價格小字：單價；沒有規格也沒有單一價格時，用商品的價格文字（例如 NT$ 70 起） */
     window.acPriceText = function (it) {
+        if (window.AC_SHOW_PRICES === false) return '';
         var u = window.acUnit(it), D = window.AC_DATA;
         if (u) return window.acMoney(u);
         var p = !it.opt && D && D.products.filter(function (x) { return x.id === it.id; })[0];
@@ -374,7 +375,7 @@
         var list = curP.id === 'classic' ? DATA.flavors.filter(function (f) { return !(f.images && f.images.length); }) : window.acOpts(curP);
         var off = curP.status === 'ended';
         return list.map(function (f) {
-            var q = window.acBag.qty(curP.id + '|' + f.name), pr = typeof f.price === 'number' && f.price > 0 ? window.acMoney(f.price) : '';
+            var q = window.acBag.qty(curP.id + '|' + f.name), pr = window.AC_SHOW_PRICES !== false && typeof f.price === 'number' && f.price > 0 ? window.acMoney(f.price) : '';
             return '<button class="ac_chip' + (q ? ' is-on' : '') + '" type="button"' + (off ? ' disabled' : ' data-flv="' + esc(f.name) + '"') + '><span>' + esc(f.name) + (pr ? '<i>' + pr + '</i>' : '') + '</span><b>' + q + '</b></button>';
         }).join('');
     }
@@ -410,7 +411,7 @@
         txt.innerHTML =
             '<span class="ac_tag' + (p.status !== 'regular' ? ' is-' + p.status : '') + '">' + STATUS[p.status] + '</span>' +
             '<em>' + esc(p.en) + '</em><h2 id="ac_pdw_h">' + esc(p.name) + (p.parent ? '<small>司康</small>' : '') + '</h2>' +
-            (p.price ? '<span class="ac_price">' + esc(p.price) + '</span>' : '<span class="ac_price is-ask">價格請私訊詢問</span>') +
+            (window.AC_SHOW_PRICES === false ? '' : p.price ? '<span class="ac_price">' + esc(p.price) + '</span>' : '<span class="ac_price is-ask">價格請私訊詢問</span>') +
             (p.status === 'ended' ? '' : p.myship
                 ? '<p class="ac_dw_via is-shop"><b>7-11 可直接下單</b>可以到賣貨便直接付款下單；想混搭口味、指定取貨日或自取，再加入私訊清單。</p>'
                 : '<p class="ac_dw_via"><b>需私訊預訂</b>這款沒有上架賣貨便，請加入私訊清單，整理好後傳給 A娜 確認。</p>') +

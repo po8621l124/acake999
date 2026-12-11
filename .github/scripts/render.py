@@ -53,7 +53,12 @@ def price_text(p):
     return f'NT$ {min(ps):,.0f}' + (' 起' if len(ps) > 1 else '')
 
 
+SHOW_PRICES = P.get('show_prices', True) is not False
+
+
 def price(p):
+    if not SHOW_PRICES:
+        return ''   # 價格先不顯示（products.json 的 show_prices）
     t = price_text(p)
     return f'<span class="ac_price">{esc(t)}</span>' if t else '<span class="ac_price is-ask">價格請私訊</span>'
 
@@ -112,7 +117,7 @@ def data_json():
     """頁面 JS 用的精簡資料（抽屜、私訊小幫手）"""
     keep = ('id', 'name', 'en', 'category', 'status', 'myship', 'shop', 'summary', 'desc', 'specs', 'options', 'instagram', 'images',
             'parent', 'flavor', 'group', 'gi')
-    d = {'categories': P['categories'], 'flavors': P['flavors'], 'shops': P.get('shops', []),
+    d = {'show_prices': SHOW_PRICES, 'categories': P['categories'], 'flavors': P['flavors'], 'shops': P.get('shops', []),
          'products': [dict({k: p.get(k) for k in keep}, price=price_text(p)) for p in P['products'] + FLV]}
     return json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -235,6 +240,14 @@ put('html/markets.html', {
 
 ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 shop_list = ''.join(f'<li><a href="{esc(sh["url"])}" target="_blank" rel="noopener"><b>{esc(sh["name"])}</b>{ARW}</a></li>' for sh in P.get('shops', []))
+
+with open('js/ac_layout.js', encoding='utf-8', newline='') as f:
+    lay = f.read()
+lay2 = re.sub(r'/\*prices\*/(true|false)/\*/prices\*/', f'/*prices*/{"true" if SHOW_PRICES else "false"}/*/prices*/', lay)
+if lay2 != lay:
+    with open('js/ac_layout.js', 'w', encoding='utf-8', newline='') as f:
+        f.write(lay2)
+    print('已更新 js/ac_layout.js')
 
 put('html/order.html', {
     'shops:list': shop_list,
