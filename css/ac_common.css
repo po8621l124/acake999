@@ -576,6 +576,11 @@ body:has(.ac_dw[open]){overflow: hidden;}
 .ac_chip:disabled:hover{border-color: var(--color-line) !important;}
 .ac_chip:disabled:active{transform: none;}
 .ac_chip.is-on{background: var(--color-butter);border-color: var(--color-butter) !important;}
+.ac_chipw{display: inline-flex;align-items: center;}
+.ac_chip_dec{width: 0;height: 34px;margin-left: 0;border-radius: 50%;border: 0 solid var(--color-line) !important;background: #fff;color: var(--colorText);font-size: 18px;line-height: 1;cursor: pointer;opacity: 0;overflow: hidden;pointer-events: none;transition: width .3s var(--ease), margin .3s var(--ease), opacity .2s, border-color .3s, transform .3s var(--ease);}
+.ac_chipw.is-on .ac_chip_dec{border-width: 1.5px !important;width: 34px;margin-left: 6px;opacity: 1;pointer-events: auto;}
+.ac_chip_dec:hover{border-color: var(--color-Main) !important;}
+.ac_chip_dec:active{transform: scale(.9);}
 .hs_box .ac_chip.is-on b{display: inline-block;}
 
 /* 訂購清單 */
